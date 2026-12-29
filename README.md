@@ -67,3 +67,9 @@ jupyter notebook recommendation-system-topic-modeling-using-nmf.ipynb
 2. **Topic modeling:** NMF reduces the TF-IDF matrix to 15 latent components.
 3. **Recommendation:** Cosine similarity measures how closely articles share their NMF topic representations.
 4. **Visualization:** A heatmap shows how strongly each article category corresponds to the discovered topics.
+
+**Nadine Khaled**
+
+- [GitHub](https://github.com/Nadine-khaled)
+- [LinkedIn](https://www.linkedin.com/in/nadine-khaled-6abb68253/)
+
