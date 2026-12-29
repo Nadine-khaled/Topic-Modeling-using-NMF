@@ -1,32 +1,25 @@
 # BBC Article Topic Modeling and Recommendation System
 
-This project applies **Non-Negative Matrix Factorization (NMF)** to the BBC Full-Text Document Classification dataset to discover latent topics in news articles and build a content-based recommendation system.
+This project uses **Non-Negative Matrix Factorization (NMF)** with the [BBC Full Text Document Classification](https://www.kaggle.com/datasets/alfathterry/bbc-full-text-document-classification) dataset to discover topics and recommend similar news articles.
 
-The notebook:
+The notebook [`recommendation-system-topic-modeling-using-nmf.ipynb`](recommendation-system-topic-modeling-using-nmf.ipynb):
 
-- Loads and explores the BBC article dataset
 - Preprocesses article text and creates a TF-IDF representation
-- Uses NMF to extract 15 latent topics
-- Calculates cosine similarity between articles in the NMF feature space
-- Recommends the most similar articles for a selected article
-- Visualizes average topic distributions across article categories
-- Displays the top words associated with each discovered topic
+- Extracts 15 latent topics with NMF
+- Calculates cosine similarity between articles
+- Recommends articles with the closest topic profiles
+- Visualizes average topic distributions across categories
+- Lists the top words for each topic
 
 ## Dataset
 
-Dataset: [BBC Full Text Document Classification](https://www.kaggle.com/datasets/alfathterry/bbc-full-text-document-classification)
-
-The notebook reads `bbc_data.csv` from Kaggle at:
+The notebook reads `bbc_data.csv` from:
 
 ```text
 /kaggle/input/datasets/alfathterry/bbc-full-text-document-classification/bbc_data.csv
 ```
 
-The dataset contains BBC news articles with category labels.
-
-## Notebook
-
-- [`recommendation-system-topic-modeling-using-nmf.ipynb`](recommendation-system-topic-modeling-using-nmf.ipynb)
+The dataset contains BBC news articles and category labels.
 
 ## Requirements
 
@@ -37,7 +30,7 @@ The dataset contains BBC news articles with category labels.
 - Matplotlib
 - seaborn
 
-Install the Python dependencies with:
+Install the dependencies:
 
 ```bash
 pip install pandas numpy scikit-learn matplotlib seaborn
@@ -45,17 +38,15 @@ pip install pandas numpy scikit-learn matplotlib seaborn
 
 ## Usage
 
-### Run on Kaggle
+### Kaggle
 
 1. Open the notebook in Kaggle.
-2. Add the [BBC Full Text Document Classification](https://www.kaggle.com/datasets/alfathterry/bbc-full-text-document-classification) dataset to the notebook.
+2. Add the [BBC Full Text Document Classification](https://www.kaggle.com/datasets/alfathterry/bbc-full-text-document-classification) dataset.
 3. Run all cells in order.
 
-### Run locally
+### Local
 
-1. Download `bbc_data.csv` from Kaggle.
-2. Update the CSV path in the notebook if it differs from the Kaggle input path.
-3. Start Jupyter Notebook or JupyterLab and open the notebook.
+Download `bbc_data.csv` from Kaggle, update its path in the notebook if needed, and run:
 
 ```bash
 jupyter notebook recommendation-system-topic-modeling-using-nmf.ipynb
@@ -63,45 +54,21 @@ jupyter notebook recommendation-system-topic-modeling-using-nmf.ipynb
 
 ## Method
 
-### 1. Text preprocessing and TF-IDF
+### Text preprocessing and TF-IDF
 
-The notebook begins with the article text in the `data` column. It converts each article into a numerical representation using **TF-IDF** (Term Frequency-Inverse Document Frequency).
+The text in the `data` column is converted into a sparse TF-IDF matrix. Common English stop words are removed, and the vocabulary is limited to 5,000 features.
 
-- **Term frequency** measures how often a word appears in a single article.
-- **Inverse document frequency** reduces the importance of words that occur frequently throughout many articles.
-- Common English stop words are removed because words such as "the", "and", and "of" do not usually indicate a meaningful topic.
-- The vocabulary is limited to the top 5,000 features.
+### Topic modeling
 
-The result is a sparse matrix where each row represents an article and each column represents a word. A large TF-IDF value means that a word is especially informative for that article.
+NMF decomposes the TF-IDF matrix into topic-to-word and article-to-topic matrices. The 15 selected components represent each article by 15 topic weights.
 
-### 2. Topic modeling with NMF
+### Article similarity
 
-**Non-Negative Matrix Factorization (NMF)** decomposes the TF-IDF matrix into two smaller non-negative matrices:
+Cosine similarity compares the 15-value topic vectors. For a requested article, the recommendation function excludes that article and returns the strongest matches.
 
-- A topic-to-word matrix showing the words associated with each topic
-- An article-to-topic matrix showing how strongly each article belongs to each topic
+### Visualization
 
-The notebook selects 15 components, so each article is represented by 15 topic weights instead of thousands of word features. These weights describe the article's latent thematic profile. For example, articles about football and tennis may receive high weights in sports-related topics, while articles about companies and markets may receive high weights in business-related topics.
-
-The top words for each NMF component can be inspected to interpret the meaning of each latent topic.
-
-### 3. Article similarity
-
-After NMF, each article is represented by a 15-value topic vector. The notebook uses **cosine similarity** to compare these vectors.
-
-Cosine similarity measures the angle between two vectors rather than their raw distance. A score close to 1 means that two articles have very similar topic profiles, while a score close to 0 means that their topics are less similar.
-
-The similarity calculation creates a matrix containing a similarity score for every pair of articles. For a requested article, the recommendation function sorts this row by similarity score in descending order, removes the original article itself, and returns the strongest matches.
-
-### 4. Topic distribution visualization
-
-The average NMF topic weights are grouped by the original article labels and displayed as a heatmap.
-
-- Each row represents an article category.
-- Each column represents one latent NMF topic.
-- Each color and numeric value represents the average topic weight for that category.
-
-The heatmap makes it easier to see whether discovered topics align with real categories such as sport, technology, business, politics, or entertainment.
+A heatmap shows average NMF topic weights by article category, making it easier to compare discovered topics with categories such as sport, technology, business, politics, and entertainment.
 
 ## Author
 
