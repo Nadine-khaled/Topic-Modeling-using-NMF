@@ -68,6 +68,9 @@ jupyter notebook recommendation-system-topic-modeling-using-nmf.ipynb
 3. **Recommendation:** Cosine similarity measures how closely articles share their NMF topic representations.
 4. **Visualization:** A heatmap shows how strongly each article category corresponds to the discovered topics.
 
+   
+## Author
+
 **Nadine Khaled**
 
 - [GitHub](https://github.com/Nadine-khaled)
