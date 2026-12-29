@@ -63,16 +63,49 @@ jupyter notebook recommendation-system-topic-modeling-using-nmf.ipynb
 
 ## Method
 
-1. **Text preprocessing:** The articles are converted into a TF-IDF matrix, removing common English stop words and limiting the vocabulary to 5,000 features.
-2. **Topic modeling:** NMF reduces the TF-IDF matrix to 15 latent components.
-3. **Recommendation:** Cosine similarity measures how closely articles share their NMF topic representations.
-4. **Visualization:** A heatmap shows how strongly each article category corresponds to the discovered topics.
+### 1. Text preprocessing and TF-IDF
 
-   
+The notebook begins with the article text in the `data` column. It converts each article into a numerical representation using **TF-IDF** (Term Frequency-Inverse Document Frequency).
+
+- **Term frequency** measures how often a word appears in a single article.
+- **Inverse document frequency** reduces the importance of words that occur frequently throughout many articles.
+- Common English stop words are removed because words such as "the", "and", and "of" do not usually indicate a meaningful topic.
+- The vocabulary is limited to the top 5,000 features.
+
+The result is a sparse matrix where each row represents an article and each column represents a word. A large TF-IDF value means that a word is especially informative for that article.
+
+### 2. Topic modeling with NMF
+
+**Non-Negative Matrix Factorization (NMF)** decomposes the TF-IDF matrix into two smaller non-negative matrices:
+
+- A topic-to-word matrix showing the words associated with each topic
+- An article-to-topic matrix showing how strongly each article belongs to each topic
+
+The notebook selects 15 components, so each article is represented by 15 topic weights instead of thousands of word features. These weights describe the article's latent thematic profile. For example, articles about football and tennis may receive high weights in sports-related topics, while articles about companies and markets may receive high weights in business-related topics.
+
+The top words for each NMF component can be inspected to interpret the meaning of each latent topic.
+
+### 3. Article similarity
+
+After NMF, each article is represented by a 15-value topic vector. The notebook uses **cosine similarity** to compare these vectors.
+
+Cosine similarity measures the angle between two vectors rather than their raw distance. A score close to 1 means that two articles have very similar topic profiles, while a score close to 0 means that their topics are less similar.
+
+The similarity calculation creates a matrix containing a similarity score for every pair of articles. For a requested article, the recommendation function sorts this row by similarity score in descending order, removes the original article itself, and returns the strongest matches.
+
+### 4. Topic distribution visualization
+
+The average NMF topic weights are grouped by the original article labels and displayed as a heatmap.
+
+- Each row represents an article category.
+- Each column represents one latent NMF topic.
+- Each color and numeric value represents the average topic weight for that category.
+
+The heatmap makes it easier to see whether discovered topics align with real categories such as sport, technology, business, politics, or entertainment.
+
 ## Author
 
 **Nadine Khaled**
 
 - [GitHub](https://github.com/Nadine-khaled)
 - [LinkedIn](https://www.linkedin.com/in/nadine-khaled-6abb68253/)
-
